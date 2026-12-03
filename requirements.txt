@@ -1,0 +1,6 @@
+# Cœur du projet (autorisé) : bibliothèque standard + NumPy
+numpy>=1.20,<2
+
+# Optionnel, à justifier dans le rapport : uniquement pour tracer les courbes
+# (convergence, x_t, V_t). Le calcul des résultats n'en dépend pas.
+matplotlib>=3.3

@@ -1,0 +1,14 @@
+# Environnement virtuel
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Résultats bruts (lourds, régénérables)
+results/raw/
+
+# Éditeur / système
+.vscode/
+.DS_Store
