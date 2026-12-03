@@ -1,0 +1,17 @@
+## Proposed Approach: Adaptive Hawk-Dove Game-Based Grey Wolf Optimizer (GWO-AHD)
+
+The proposed approach consists of integrating an adaptive Hawk-Dove evolutionary game into the Grey Wolf Optimizer (GWO) to dynamically regulate the balance between exploration and exploitation during the optimization process.
+
+In the classical GWO, candidate solutions are updated according to the positions of the three leading wolves (Alpha, Beta, and Delta), while the transition between exploration and exploitation is mainly controlled by a predefined parameter that decreases over successive iterations. Although this mechanism provides a balance between the two search behaviors, it does not directly adapt to the actual progress of the optimization process.
+
+To address this limitation, the proposed method introduces a game-theoretic mechanism in which the Omega wolves can adopt one of two strategies: **Hawk** or **Dove**. The Hawk strategy represents exploration and relies on a Scout-based movement mechanism, in which wolves use randomly selected reference individuals to investigate different regions of the search space. In contrast, the Dove strategy represents exploitation and retains the standard GWO movement, guided by the Alpha, Beta, and Delta wolves.
+
+The selection of these strategies is governed by a Hawk-Dove payoff matrix. The proportion of Hawk strategies in the population is represented by a variable \(x\), while \(1-x\) represents the proportion of Dove strategies. Expected payoffs are calculated for both strategies, and replicator dynamics are employed to update their proportions according to their relative performance within the game.
+
+A key aspect of the proposed approach is the adaptive adjustment of the resource value \(V\) in the payoff matrix. Rather than keeping this value constant, it is updated according to the optimization progress measured through the improvement achieved by the Omega wolves. An exponential moving average is used to smooth these measurements and reduce fluctuations between successive iterations. When the population makes limited progress, the resource value increases, making the Hawk strategy relatively more attractive and encouraging exploration. Conversely, when significant improvement is observed, the resource value decreases, favoring the Dove strategy and encouraging exploitation.
+
+Consequently, the Hawk proportion is continuously adjusted through replicator dynamics, allowing the population to respond to changes in the optimization process rather than relying exclusively on a fixed exploration-exploitation schedule.
+
+Furthermore, the approach is intended to support both continuous and discrete optimization problems. For continuous problems, the original real-valued GWO representation is retained. For binary optimization problems, a transfer function, such as the sigmoid function, can be introduced to transform continuous position updates into binary decisions. This extension allows the algorithm to address problems involving discrete decision variables while preserving the proposed game-theoretic strategy-selection mechanism.
+
+Overall, GWO-AHD aims to combine the search capabilities of GWO with the adaptive strategic behavior of evolutionary game theory. By linking strategy selection to optimization feedback, the proposed approach seeks to improve the algorithm's ability to balance exploration and exploitation across different optimization problem types.

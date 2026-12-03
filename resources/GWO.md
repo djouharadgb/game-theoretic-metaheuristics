@@ -29,7 +29,6 @@ The key point is that the omegas don't know where the prey is. They only know wh
 6. **Return the alpha** at the end as your answer.
 
 ## How a wolf moves
-
 For each wolf, the algorithm asks: "If I followed only the alpha, where would I go? Only the beta? Only the delta?" Then it averages those three answers.
 
 For one leader (say the alpha):

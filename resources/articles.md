@@ -1,41 +1,21 @@
-Here are resources grouped by the parts of your project, with the most directly useful ones first. I'd suggest an evolutionary game (strategies = operators, replicator dynamics as the update rule) on a GA or PSO. It is the most documented combination, and it maps cleanly onto your Part B.
+## References and Their Contributions to the Proposed Approach
 
-## Closest existing work (Part A: hybrid approaches)
+**[1] Mirjalili, S., Mirjalili, S. M., & Lewis, A. (2014). "Grey Wolf Optimizer." Advances in Engineering Software, 69, 46–61. https://doi.org/10.1016/j.advengsoft.2013.12.007**
 
-- **Leboucher, Shin, Chelouah et al., "An enhanced particle swarm optimization method integrated with evolutionary game theory", IEEE Transactions on Games, 10(2), 2018.** It improves PSO with evolutionary game theory to speed up convergence and cut computational load, and it is tested on continuous benchmark problems. The weighting parameters of PSO become a well-defined game problem, and in the C-EGPSO variant each particle adapts its own strategy. This is probably your best template, since it uses the same benchmark style your project asks for (Rastrigin, Rosenbrock).
-- **Strategy Dynamics PSO (SDPSO)**, by Ziang Liu et al. It combines four improved PSO versions and uses replicator dynamics to dynamically pick the effective ones. I only found it cited inside another paper (the FSRO paper, arXiv 2403.18835), so look up the original before citing it.
-- **Sefrioui & Périaux, "Nash genetic algorithms: examples and applications", CEC 2000.** Nash GAs use non-cooperative game theory for multi-objective optimization. This is the classic reference on the "players = sub-populations" approach.
-- **Rezaee, "Evolutionary Algorithms for Computing Nash Equilibria in Dynamic Games", arXiv:2601.02397 (2025).** It proposes a co-evolutionary GA and a hybrid GA-PSO. It is recent and useful for the reverse direction (metaheuristics solving games).
-- **Anderson, Pfrommer, Sojoudi, "Approximately Gaussian Replicator Flows", arXiv:2406.19529.** It recasts nonconvex optimization as a population game, with replicator dynamics replacing handcrafted evolution heuristics. This one is more theoretical but good for your state of the art.
-- **Operator-level game dynamics in many-objective EAs** (a paper on a partitioned collaborative selection strategy, MaOEA-PCS). It proposes a crossover and mutation operator based on dynamic games as the players' strategy update. I only saw a snippet (koreascience.or.kr), so check the full text.
-- **Cho et al., IEEE Communications Surveys & Tutorials (2017), survey on multi-objective optimization.** It covers modeling with game theory and auction theory as well as solution techniques such as metaheuristics and hybrid metaheuristics.
+This paper introduces the original Grey Wolf Optimizer (GWO), inspired by the leadership hierarchy and hunting behavior of grey wolves. It presents the Alpha, Beta, Delta, and Omega hierarchy, as well as the mathematical equations governing wolf movements and the exploration-exploitation mechanism. It serves as the foundation of our proposed algorithm, since we retain the original GWO structure and modify the way Omega wolves select their search behaviors.
 
-## Adaptive operator selection (the problem your game would solve)
+**[2] Maynard Smith, J., & Parker, G. A. (1976). "The Logic of Asymmetric Contests." Animal Behaviour, 24(1), 159–175. https://doi.org/10.1016/S0003-3472(76)80110-8**
 
-Your project is, in practice, a game-theoretic version of adaptive operator selection (AOS), so cite this literature as the baseline to beat:
-- **Maturana, Fialho, Saubion, Schoenauer, Sebag**, work on adaptive operator selection (Compass and dynamic multi-armed bandits, CEC 2009; "Autonomous Search" chapter, 2012).
-- **Thierens, "An adaptive pursuit strategy for allocating operator probabilities", GECCO 2005.**
+This paper provides a theoretical foundation for the Hawk-Dove game by studying competing behavioral strategies and their associated costs and benefits. It introduces the concept of evolutionarily stable strategies and explains how populations can reach a balance between alternative behaviors. In our approach, this game is adapted to represent exploration (Hawk) and exploitation (Dove), providing the theoretical basis for regulating the behavior of Omega wolves.
 
-Both appear in the reference list of arXiv:1409.1715. Implement Adaptive Pursuit or a simple probability-matching scheme as an extra reference algorithm, so your game is compared against something stronger than a fixed GA.
+**[3] Taylor, P. D., & Jonker, L. B. (1978). "Evolutionarily Stable Strategies and Game Dynamics." Mathematical Biosciences, 40, 145–156. https://doi.org/10.1016/0025-5564(78)90077-9**
 
-## Theory (Part B: modeling and justification)
+This paper develops mathematical models describing how the proportions of different strategies evolve according to their relative success. It provides the theoretical foundation for replicator dynamics, which explain how successful strategies become more prevalent within a population. We use this concept to dynamically update the proportion of Hawk and Dove strategies according to their expected payoffs, allowing the exploration-exploitation balance to evolve throughout the optimization process.
 
-- **Evolutionary game theory and replicator dynamics:** the replicator equation, due to Taylor and Jonker, was the first and most successful evolutionary game dynamic, and strategies that reproduce more efficiently displace weaker ones. This is from the arXiv:0911.1720 review (a good readable source). Also useful: Maynard Smith and Price's seminal work.
-- **GA and game theory history:** a Springer chapter discusses game-playing automata, co-evolution of strategies, and a comparison of evolutionary game theory with the genetic algorithm.
-- **Books (from my own knowledge, so verify editions):** Weibull, *Evolutionary Game Theory*; Sandholm, *Population Games and Evolutionary Dynamics*; Axelrod, *The Evolution of Cooperation*.
+**[4] Dras, J., & Pilszczek, P. (2026). "Hawk-Dove Dynamics in Continuous Spaces: Escaping Local Optima via Game-Theoretic Swarm Regulation." Proceedings of the 31st International Conference on Information Society and University Studies (IVUS 2026), CEUR Workshop Proceedings, Vol. 4317. https://ceur-ws.org/Vol-4317/paper4.pdf**
 
-## Experiments and statistics (Parts E and F)
+This paper is the most directly related reference to our work. It investigates the integration of Hawk-Dove game dynamics into metaheuristic optimization algorithms, including Grey Wolf Optimizer. It introduces different behavioral mechanisms for Hawk agents, notably Scout-based exploration and Alpha-Noise, while Dove agents retain standard GWO movements. This work inspires our distinction between exploratory and exploitative movements. However, our proposed approach extends this idea by introducing an adaptive resource value based on optimization progress and using replicator dynamics to regulate the Hawk proportion over successive iterations.
 
-- **Derrac, García, Molina, Herrera, "A practical tutorial on the use of nonparametric statistical tests…", Swarm and Evolutionary Computation 1(1), 3–18, 2011.** It shows how to use nonparametric tests to compare evolutionary and swarm algorithms, using the CEC'2005 test problems as examples. It covers Wilcoxon and the multiple-comparison tests (Friedman and post-hoc), and it is the natural citation for your statistical section.
-- **Carrasco, García, Rueda, Das, Herrera (2020), arXiv:2002.09227.** A critical review with practical guidelines on statistical tests for comparing swarm and evolutionary algorithms, illustrated on the CEC 2017 real-parameter competition. A more recent complement to Derrac.
-- **Benchmarks (from my own knowledge):** TSPLIB (Reinelt, 1991) for TSP instances such as berlin52, eil51, st70, kroA100, and the CEC benchmark suites for continuous functions.
-- **Broader context:** Dokeroglu et al., "A survey on pioneering metaheuristic algorithms between 2019 and 2024" (arXiv:2501.14769), for a recent overview of the field.
+**[5] Mirjalili, S., & Lewis, A. (2016). "Binary Grey Wolf Optimization Approaches for Feature Selection." Neurocomputing, 172, 371–381. https://doi.org/10.1016/j.neucom.2015.06.083**
 
-## Practical advice
-
-1. **Pick one pairing and go deep.** GA or PSO with an EGT replicator over 3–4 operators gives you clear players (operators), strategies, payoffs (normalized fitness improvement per operator) and an update rule.
-2. **Choose two problem families with different structure.** For example, Rastrigin and Rosenbrock (continuous) plus TSP (permutations). Operators for permutations (OX, PMX, 2-opt) differ from continuous ones, so this also gives you material for the "when it doesn't help" discussion.
-3. **Plan the ablations early.** Include the base algorithm, the base algorithm with uniform random operator choice, an adaptive-pursuit baseline, and your game version. If the game beats only the plain baseline, a reviewer will notice.
-4. **Log the strategy proportions every generation from the start.** Part F needs those curves, and they are painful to add afterwards.
-
-I can help you draft the formalization (payoff normalization and the replicator update), or sketch the module layout.
+This paper introduces binary versions of the Grey Wolf Optimizer for feature-selection problems. It presents methods for transforming continuous GWO position updates into binary solutions, including the use of sigmoid transfer functions and stochastic thresholding. It provides the foundation for our planned discrete extension, allowing GWO-AHD to address binary optimization problems while retaining its game-theoretic strategy-selection mechanism.
