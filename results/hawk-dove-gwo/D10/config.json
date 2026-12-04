@@ -1,7 +1,7 @@
 {
   "algorithm": "GWO-HD (papier 1: Dras & Pilszczek, IVUS 2026)",
   "algorithm_file": "src\\algorithms\\hawk-dove-gwo.py",
-  "date": "2026-12-04T00:46:16",
+  "date": "2026-12-04T00:57:30",
   "dim": 10,
   "pop_size": 30,
   "max_evals": 15000,
