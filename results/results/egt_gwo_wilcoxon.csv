@@ -1,0 +1,12 @@
+fonction,type,p vs gwo,verdict vs gwo
+sphere,unimodal,2.871949066320324e-11,EGT moins bon
+schwefel_2_22,unimodal,2.984575966943774e-06,EGT moins bon
+rosenbrock,unimodal,0.02657776336501617,EGT moins bon
+rastrigin,multimodal,2.402528137965069e-06,EGT meilleur
+ackley,multimodal,3.5097576968084746e-11,EGT moins bon
+griewank,multimodal,0.05649587417680366,égal
+schwefel_2_26,multimodal,0.22538880724489263,égal
+levy,multimodal,0.005201921540448324,EGT moins bon
+shifted_rot_rastrigin,hard,0.05649587417680366,égal
+shifted_rot_ackley,hard,0.014710444453394785,EGT moins bon
+shifted_rot_griewank,hard,0.6151959787448548,égal
