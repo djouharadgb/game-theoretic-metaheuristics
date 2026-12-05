@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-05T17:23:39",
+  "dim": 30,
+  "pop_size": 30,
+  "max_evals": 15000,
+  "n_runs": 30,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "algos": [
+    "gwo",
+    "scout",
+    "alpha",
+    "ahd2",
+    "fixe",
+    "ahd3"
+  ],
+  "static": [
+    "sphere",
+    "rosenbrock",
+    "rastrigin",
+    "schwefel_2_26",
+    "shifted_rot_rastrigin",
+    "shifted_rot_ackley"
+  ],
+  "dynamic": [
+    "chaos",
+    "moving_sphere",
+    "jumping_rastrigin",
+    "oscillating_ackley",
+    "moving_peaks"
+  ],
+  "hd_params": {
+    "V": 40.0,
+    "C": 70.0,
+    "l0": 5,
+    "hawk_ratio0": 0.3,
+    "noise_scale": 0.1,
+    "n0": null
+  },
+  "ahd2_params": {
+    "K": 1.2,
+    "eta": 3.0,
+    "S": 20,
+    "V_min": 0.1,
+    "x_min": 0.05,
+    "x_max": 0.95,
+    "scout_mode": "paper"
+  },
+  "ahd3_params": {
+    "K": 1.2,
+    "eta": 3.0,
+    "S": 20,
+    "V_min": 0.1,
+    "x_min": 0.05,
+    "x_max": 0.95,
+    "hawk_move": "alpha_noise",
+    "noise_scale": 0.1
+  },
+  "fixed_p": null
+}

@@ -1,0 +1,92 @@
+INTERPRÉTATION DES RÉSULTATS : GWO classique vs GWO-HD (scout et alpha_noise)
+=============================================================================
+
+Réglages : D = 10 (chaos en 2D), 30 loups, 15000 évaluations, 30 runs (graines 0 à 29).
+Test : Wilcoxon rank-sum (Mann-Whitney), seuil 5 %, chaque variante contre GWO classique.
+Statique : erreur finale f(meilleur) - f_opt. Dynamique : erreur hors ligne (plus petit = mieux).
+
+
+1. HYPOTHÈSE DE DÉPART
+----------------------
+- scout fait de l'exploration, donc il devrait être meilleur en environnement dynamique.
+- alpha_noise fait de l'exploitation, donc il devrait être meilleur en environnement statique.
+
+
+2. CE QUE MONTRENT LES RÉSULTATS
+--------------------------------
+Bilan contre GWO classique (victoires / égalités / défaites) :
+
+                    Statique (6 fonctions)   Dynamique (5 fonctions)   Total (11)
+  scout                   3 / 0 / 3                2 / 1 / 2            5 / 1 / 5
+  alpha_noise             2 / 2 / 2                3 / 1 / 1            5 / 3 / 3
+
+Statique :
+  - GWO classique est le meilleur sur sphere et rastrigin (optimum en 0 : GWO est
+    naturellement attiré vers le centre).
+  - scout gagne nettement sur rosenbrock et schwefel_2_26 (erreur ~10 contre ~2400 pour GWO).
+  - alpha_noise gagne sur shifted_rot_rastrigin (12 contre 37) et fait égalité sur shifted_rot_ackley.
+
+Dynamique :
+  - alpha_noise bat GWO sur chaos, jumping_rastrigin, oscillating_ackley ; égalité sur
+    moving_peaks ; défaite seulement sur moving_sphere.
+  - scout bat GWO sur chaos et jumping_rastrigin, mais il est 9 fois moins bon sur
+    moving_sphere et moins bon sur moving_peaks.
+
+=> L'hypothèse est en partie contredite : c'est alpha_noise qui gagne en dynamique,
+   et en statique aucune variante ne domine.
+
+
+3. LE VRAI RÔLE DE CHAQUE ALGORITHME (d'après les mesures)
+---------------------------------------------------------
+- GWO classique = exploitation pure.
+  Sa diversité tombe presque à 0 : tous les loups se regroupent en un point. Très précis
+  quand l'optimum est au centre, mais il ne peut plus réagir quand le paysage change.
+
+- scout = exploration forte.
+  Le jeu finit presque toujours à 100 % de Hawks et sa diversité reste très haute jusqu'à la
+  fin (ex. sphere : 195, contre 56 pour alpha_noise et ~0 pour GWO). Il ne "se pose" jamais.
+
+- alpha_noise = compromis exploration / exploitation.
+  Le bruit reste autour du loup alpha (donc il exploite), mais la proportion de Hawks
+  s'adapte à la fonction (0 % sur moving_sphere, 100 % sur oscillating_ackley) et sa
+  diversité reste intermédiaire.
+
+Donc ce n'est pas "scout = exploration, alpha_noise = exploitation" mais plutôt
+"scout = trop d'exploration, alpha_noise = équilibre".
+
+
+4. POURQUOI L'INTUITION NE MARCHE PAS
+-------------------------------------
+a) En dynamique, explorer ne suffit pas : il faut SUIVRE l'optimum.
+   L'erreur hors ligne compte l'erreur à chaque itération. Après un changement, il faut
+   retrouver vite le nouvel optimum puis rester dessus. scout explore en permanence et ne
+   reste jamais près de l'optimum, d'où une erreur élevée (moving_sphere). alpha_noise garde
+   assez de diversité pour réagir, tout en exploitant autour de l'alpha : c'est ce mélange
+   qui gagne. GWO, lui, a perdu sa diversité et se réadapte mal après chaque changement.
+
+b) En statique, l'exploitation d'alpha_noise n'apporte rien de plus :
+   GWO classique exploite déjà à fond. Ce qui fait la différence en statique, c'est
+   l'exploration sur les fonctions "pièges" (beaucoup de minima locaux, minimum loin du
+   centre) : là, c'est scout qui gagne (schwefel_2_26, rosenbrock). Mais sur les fonctions
+   simples (sphere, rastrigin), son excès d'exploration l'empêche d'être précis.
+
+
+5. LIMITE : LE RAYON DE VOISINAGE n0 = a²/100
+---------------------------------------------
+Ce rayon vient du papier (défini pour 2 variables) et s'adapte mal :
+  - petits domaines (bornes ±5.12 -> n0 = 0.26) : moins de 2 voisins par loup, le jeu
+    Hawk-Dove ne se joue presque pas (shifted_rot_rastrigin, jumping_rastrigin) ;
+  - grands domaines (schwefel_2_26, n0 = 2500) : tous les loups sont voisins, le jeu
+    n'est plus local.
+Piste d'amélioration : adapter n0 à la dimension et à la taille du domaine.
+
+
+6. CONCLUSION (à reprendre dans le rapport)
+-------------------------------------------
+Hypothèse : scout (exploration) meilleur en dynamique, alpha_noise (exploitation) meilleur
+en statique. Résultat : c'est alpha_noise qui est le meilleur en dynamique (3 victoires,
+1 égalité, 1 défaite contre GWO), car un environnement dynamique demande un équilibre
+entre exploration et exploitation, pas seulement de l'exploration. scout, qui explore trop,
+est surtout utile sur les fonctions statiques trompeuses (schwefel_2_26, rosenbrock).
+Si on ne retient qu'une variante, c'est alpha_noise (moins de défaites au total), mais
+GWO classique reste le meilleur quand l'optimum est au centre de l'espace.
