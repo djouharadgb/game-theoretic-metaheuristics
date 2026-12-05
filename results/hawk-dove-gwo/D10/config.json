@@ -1,7 +1,7 @@
 {
   "algorithm": "GWO-HD (papier 1: Dras & Pilszczek, IVUS 2026)",
   "algorithm_file": "src\\algorithms\\hawk-dove-gwo.py",
-  "date": "2026-12-04T00:57:30",
+  "date": "2026-12-05T14:02:55",
   "dim": 10,
   "pop_size": 30,
   "max_evals": 15000,
@@ -62,5 +62,9 @@
     "hawk_ratio0": 0.3,
     "noise_scale": 0.1,
     "n0": null
+  },
+  "baseline": {
+    "algorithm": "GWO standard (Mirjalili et al., 2014)",
+    "algorithm_file": "src\\algorithms\\gwo.py"
   }
 }
