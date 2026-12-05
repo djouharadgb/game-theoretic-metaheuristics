@@ -14,6 +14,9 @@ class Benchmark:
     dim    : nombre de variables
     f_opt  : valeur du minimum global (pour calculer l'erreur = f(x) - f_opt)
     kind   : "unimodal", "multimodal" ou "hard"
+
+    Les fonctions dynamiques (dynamic.py) ont la même interface ; is_dynamic et reset()
+    existent ici aussi pour qu'une même boucle marche avec les deux sortes de fonctions.
     """
     name: str
     func: Callable[[np.ndarray], float]
@@ -22,6 +25,11 @@ class Benchmark:
     dim: int
     f_opt: float
     kind: str
+
+    is_dynamic = False      # attribut de classe (pas un champ du dataclass)
+
+    def reset(self):
+        """Rien à faire : une fonction statique ne change pas entre deux runs."""
 
     def __call__(self, x) -> float:
         return float(self.func(np.asarray(x, dtype=float)))
