@@ -169,7 +169,7 @@ def run(func, lb, ub, dim, pop_size=30, max_evals=15000, seed=0,
                 new_pos[hawks] = scout_move(pos, hawks, a, rng, scout_mode)
         new_pos = np.clip(new_pos, lb, ub)          # on reste dans les bornes
 
-        # --- évaluation ---
+        # --- évaluation --
         pos = new_pos
         fit = np.array([func(p) for p in pos])
         n_evals += pop_size
