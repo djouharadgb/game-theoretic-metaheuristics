@@ -6,11 +6,9 @@ Master's project (M2 IV, Département d'IA&SD, Faculty of Computer Science, USTH
 
 - **Supervisor:** Mme. Djamila Dahmani
 - **Students:** DEGHBAR Djouhra, DEKKICHE Nesrine, FERRANI Assia Lyna, SAADOUNE Sara
-- **Report:** [`rapport/rapport.pdf`](rapport/rapport.pdf) (33 pages, in French)
+- **Report:** [`reports/rapport_thj_v_final.pdf`](reports/rapport_thj_v_final.pdf) (in French)
 - **Slides:** [Figma deck](https://www.figma.com/slides/a21EZbkgXqxhdixF3OEcX8)
-- **Assignment:** [`Projet IVM2_2026.pdf`](Projet%20IVM2_2026.pdf)
-
-The code, notebooks and report are written in French. This README is in English.
+- **Assignment:** [`resources/Projet IVM2_2026.pdf`](resources/Projet%20IVM2_2026.pdf)
 
 ---
 
@@ -48,123 +46,95 @@ When the search progresses, V_t drops and fewer wolves explore. When it stalls, 
 
 | Version | File | V_t | K | η | Hawk move |
 |---|---|---|---|---|---|
-| v1 | `gwo-ahd/gwo-ahd.py` | `clip(1 − G_t, V_min, 1)`, G_t = smoothed (EMA, β = 0.2) normalised improvement | 2 | 1 | scout, A = 2a·r1 − a |
-| v2 | `gwo-ahd/gwo-ahd-v2.py` | stagnation counter, S = 20 | 1.2 | 3 | scout, A ∈ (−2, 2) |
-| v3 (final, continuous) | `gwo-ahd/gwo-ahd-v3.py` | same as v2 | 1.2 | 3 | alpha-noise, σ = 0.1·(ub − lb) |
+| v1 | `src/algorithms/gwo-ahd.py` | `clip(1 − G_t, V_min, 1)`, G_t = smoothed (EMA, β = 0.2) normalised improvement | 2 | 1 | scout, A = 2a·r1 − a |
+| v2 | `src/algorithms/gwo-ahd-v2.py` | stagnation counter, S = 20 | 1.2 | 3 | scout, A ∈ (−2, 2) |
+| v3 (final, continuous) | `src/algorithms/gwo-ahd-v3.py` | same as v2 | 1.2 | 3 | alpha-noise, σ = 0.1·(ub − lb) |
 
 Shared parameters: V_min = 0.1, x_min = 0.05, x_max = 0.95. These were fixed before the experiments and not tuned per function. `gwo-ahd-v3.py` with `hawk_move="scout"` reproduces v2.
-
-A full explanation of the model (in French) is in [`gwo-ahd/explication-gwo-ahd.md`](gwo-ahd/explication-gwo-ahd.md).
 
 ---
 
 ## Repository structure
 
 ```
-.
-├── Projet IVM2_2026.pdf          Assignment (subject of the project)
-├── functions/                    Benchmark problems + unit tests
-│   ├── src/functions/
-│   │   ├── __init__.py           get_benchmark(), STATIC, DYNAMIC, dim_for(), is_dynamic()
-│   │   ├── base.py               common problem structure (function, bounds, known minimum)
-│   │   ├── unimodal.py           sphere, schwefel_2_22, rosenbrock
-│   │   ├── multimodal.py         rastrigin, ackley, griewank, schwefel_2_26, levy
-│   │   ├── shifted.py            shifted + rotated versions (seeded)
-│   │   └── dynamic.py            5 dynamic functions + offline error
-│   └── tests/test_functions.py   each function equals its known minimum at the optimum
-├── gwo-ahd/                      Our algorithm
-│   ├── gwo-ahd.py                v1
-│   ├── gwo-ahd-v2.py             v2
-│   ├── gwo-ahd-v3.py             v3 (final version)
-│   └── explication-gwo-ahd.md    explanation of the model (French)
-├── hawk-dove-gwo.py              GWO-HD baseline (paper), variants "scout" and "alpha_noise"
-├── gwo-ahd-v2.py, gwo-ahd-v3.py  stray copies at the root (see note below)
-├── notebooks/                    Experiments, one notebook per step, + summary figures
-├── etat-de-l-art/                Extra comparison with the state-of-the-art approaches (own README)
-├── rapport/                      Report: LaTeX source, PDF, figures, tables, scripts
-└── presentation/                 Animated GIFs for the slides + the script that makes them
+game-theoretic-metaheuristics/
+├── src/
+│   ├── algorithms/
+│   │   ├── gwo-ahd.py            GWO-AHD v1
+│   │   ├── gwo-ahd-v2.py         GWO-AHD v2
+│   │   ├── gwo-ahd-v3.py         GWO-AHD v3 (final version)
+│   │   ├── hawk-dove-gwo.py      GWO-HD baseline (paper), variants "scout" and "alpha_noise"
+│   │   └── rep_dynamics.py       replicator dynamics helper (see note below)
+│   └── functions/                benchmark problems
+│       ├── __init__.py           get_benchmark(), STATIC, DYNAMIC, dim_for(), is_dynamic()
+│       ├── base.py               common problem structure (function, bounds, known minimum)
+│       ├── unimodal.py           sphere, schwefel_2_22, rosenbrock
+│       ├── multimodal.py         rastrigin, ackley, griewank, schwefel_2_26, levy
+│       ├── shifted.py            shifted + rotated versions (seeded)
+│       └── dynamic.py            5 dynamic functions + offline error
+├── experiments/                  Jupyter notebooks (one per step, see below)
+├── etat-de-l-art/                comparison with the state-of-the-art approaches
+├── reports/
+│   └── rapport_thj_v_final.pdf   final report (French)
+├── resources/
+│   ├── articles/                 reference papers
+│   ├── articles.md               list of the reference papers
+│   ├── GWO.md                    notes on the Grey Wolf Optimizer
+│   └── Projet IVM2_2026.pdf      assignment
+├── .gitignore
+├── requirements.txt
+└── README.md
 ```
 
-### Note on files at the root
+### `experiments/`
 
-- `gwo-ahd-v2.py` and `gwo-ahd-v3.py` at the root are **byte-for-byte identical** to the files in `gwo-ahd/`. They are leftover copies.
-- `hawk-dove-gwo.py` exists **only** at the root. It is the GWO-HD baseline, and every experiment needs it.
-- The original `gwo.py` (standard GWO) is not in the project folder. A reconstructed version is in [`etat-de-l-art/algorithms/gwo.py`](etat-de-l-art/algorithms/gwo.py); according to the state-of-the-art README, it gives exactly the GWO results of the report.
-
-### `notebooks/`
-
-| Notebook | Step |
+| Notebook | What it does |
 |---|---|
-| `gwo-vs-gwo-hd.ipynb` | Step 0: re-implementation of GWO-HD against GWO (+ `interpretation-gwo-vs-gwo-hd.txt`) |
-| `hawk-dove-gwo.ipynb` | GWO-HD (both paper variants) and standard GWO; saves results for later comparison |
-| `gwo-ahd-experiments.ipynb` | v1 |
-| `gwo-ahd-v2-experiments.ipynb` | v2 against scout |
-| `gwo-ahd-v2-vs-papier.ipynb` | v2 against both paper variants (incl. alpha-noise) |
-| `gwo-ahd-v3-experiments.ipynb` | v3 |
-| `gwo-ahd-v3-continu-et-discret.ipynb` | v3, continuous (d = 10, d = 30) and discrete |
-| `gwo-ahd-discret.ipynb` | 0/1 knapsack (`SacADos` class, decoding, exact optimum) |
-
-The `bilan-*.png` files are the win/tie/loss summaries exported from these notebooks. Two summaries in French: [`recapitulatif-gwo-ahd.md`](notebooks/recapitulatif-gwo-ahd.md) (short) and [`recap-resultats-v1-v2-v3.md`](notebooks/recap-resultats-v1-v2-v3.md) (longer, to understand and defend the results).
+| `gwo-vs-gwo-hd.ipynb` | Step 0: our re-implementation of GWO-HD (scout and alpha-noise) against standard GWO |
+| `gwo-ahd-v2-experiments-scout.ipynb` | v2 (scout Hawks) against GWO, GWO-HD scout, v1 and the ablation |
+| `gwo-ahd-v2-alpha-noise.ipynb` | v2 against both paper variants, including GWO-HD alpha-noise |
+| `gwo-ahd-v3-experiments-d10.ipynb` | v3 (final version), continuous functions, d = 10 |
+| `gwo-ahd-v3-experiments-d30.ipynb` | v3, continuous functions, d = 30 |
+| `gwo-ahd-v3-continu-et-discret.ipynb` | v3 on continuous functions and on the knapsack |
+| `gwo-ahd-discret.ipynb` | 0/1 knapsack (`SacADos` class, threshold decoding, exact optimum by dynamic programming) |
+| `test_egt_gwo.ipynb` | test notebook for an evolutionary-game-theory GWO (see note below) |
 
 ### `etat-de-l-art/`
 
-Compares GWO-AHD with the approaches from chapter 2 of the report that had not been tested yet: EGGO, a Hawk-Dove foraging approach (Liu & Wang 2008, transposed to GWO as "ECFA-HD"), IGWO (the optimiser of kSV-IGWO), Grouped GWO, GWO-VPS and GWO-EPD. Same protocol as the report. The ECFA-HD results were corrected on 7 December (its imitation rule now uses a random opponent, so its Hawk share stays at the ESS 0.57), and all tables include this fix. It has its own [README](etat-de-l-art/README.md) (French), with the results, the assumptions made for each paper, and what cannot be compared directly. `etat-de-l-art.zip` at the root is an archive of this folder.
+Compares GWO-AHD with the approaches from chapter 2 of the report: EGGO, a Hawk-Dove foraging approach (Liu & Wang 2008, transposed to GWO as "ECFA-HD"), IGWO (the optimiser of kSV-IGWO), Grouped GWO, GWO-VPS and GWO-EPD, with the same protocol as the report. The ECFA-HD results were corrected on 7 December (its imitation rule now uses a random opponent, so its Hawk share stays at the ESS 0.57). See the README inside that folder (French) for the details and the assumptions made for each paper.
 
-### `rapport/`
+### Notes
 
-| Path | Content |
-|---|---|
-| `rapport.tex`, `rapport.pdf` | the final report (33 pages, French) |
-| `ancien-2026-12-06/`, `version-longue-2026-12-07/`, `version-29p-2026-12-07/` | older versions of the report, kept for reference |
-| `rapport-overleaf.zip` | `rapport.tex` + `figures/` + `tables/`, ready to upload to Overleaf |
-| `figures/` | figures used in the report |
-| `tables/` | LaTeX tables generated by `scripts/gen.py` (medians, means, success rates, timing, sensitivity) |
-| `scripts/exp.py` | one run of any algorithm on any problem (same protocol as the notebooks) |
-| `scripts/main.py` | `python main.py d10 \| d30 \| knap \| sens \| time` runs a batch of experiments |
-| `scripts/gen.py` | builds the tables in `tables/` from the results |
-
-### `presentation/`
-
-`animation-meute.gif` and `animation-jeu-en-action.gif` are animations for the slides. `make_gif.py` makes them (v3 on `jumping_rastrigin` in 2 variables).
+- **`rep_dynamics.py` and `test_egt_gwo.ipynb`:** these two files are not described in the report. Judging by their names, they hold the replicator dynamics and a test of a GWO driven by evolutionary game theory. *(To be completed by the team.)*
+- **`gwo.py`:** the notebooks load the standard GWO from `src/algorithms/gwo.py`, which is not in `src/algorithms/`. Add it there before running the notebooks (a version is in `etat-de-l-art/algorithms/gwo.py` if that folder has it).
 
 ---
 
 ## Installation
 
-Python 3.8 or newer. The algorithms and problems only use the standard library and **NumPy**. **Matplotlib** and **Jupyter** are only needed for the notebooks and figures. SciPy is not needed: the Wilcoxon test is coded by hand and gives the same p-values as `scipy.stats.mannwhitneyu`.
+Python 3.8 or newer. The algorithms and problems only use the standard library and **NumPy**. **Matplotlib** and **Jupyter** are used for the notebooks and figures. SciPy is not needed: the Wilcoxon test is coded by hand and gives the same p-values as `scipy.stats.mannwhitneyu`.
 
 ```bash
-pip install numpy matplotlib jupyter
+git clone <repository URL>
+cd game-theoretic-metaheuristics
+python -m venv .venv
+# Windows: .venv\Scripts\activate     Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
 ## Running
 
-### Unit tests for the benchmark functions
+### Notebooks
 
 ```bash
-cd functions
-python -m unittest discover -s tests -v
+jupyter notebook experiments/
 ```
 
-(16 tests, standard library `unittest`, no pytest needed.)
-
-### Expected layout for the algorithms and notebooks
-
-The notebooks and scripts import problems with `from src.functions import ...` and load the algorithms by path from `src/algorithms/` (the file names contain dashes). Put the files in this layout:
-
-```
-<root>/
-├── src/
-│   ├── functions/      <- contents of functions/src/functions
-│   └── algorithms/     <- gwo.py, hawk-dove-gwo.py, gwo-ahd.py, gwo-ahd-v2.py, gwo-ahd-v3.py
-└── *.ipynb             <- open the notebooks from <root>
-```
-
-The notebooks use the current folder as `<root>` (or its parent if the folder is called `experiments`). `rapport/scripts/` and `etat-de-l-art/scripts/` have hard-coded paths (`/home/user/work/src/...`, `/home/user/scripts`, `/home/user/work/results`); change them to match your machine.
+Each notebook finds the project root by itself: when it runs from `experiments/`, it uses the parent folder, so `from src.functions import ...` and `src/algorithms/*.py` are found. Settings (dimension, number of runs, budget) are in the first code cell. A full notebook runs 30 runs per algorithm and per function, so it can take a while.
 
 ### Using an algorithm directly
 
-Every algorithm has the same interface:
+Run this from the repository root. The algorithm files have dashes in their names, so they are loaded by path:
 
 ```python
 import importlib.util
@@ -178,9 +148,9 @@ res = ahd3.run(prob, prob.lb, prob.ub, 10, pop_size=30, max_evals=15000, seed=0)
 print(res["best_f"])
 ```
 
-The result dictionary also contains the history and, for GWO-AHD, the game curves (`hawk_ratio` = x_t, `V`, `stagnation`, `hawk_frac`).
+Every algorithm has the same interface: `run(func, lb, ub, dim, pop_size=30, max_evals=15000, seed=0, ...)`. The result dictionary also has the history and, for GWO-AHD, the game curves (`hawk_ratio` = x_t, `V`, `stagnation`, `hawk_frac`).
 
-Dynamic functions need `pop_size` and a `reset()` before each run; their measure is `prob.offline_error()`:
+Dynamic functions need `pop_size` and a `reset()` before each run; their measure is the offline error:
 
 ```python
 prob = get_benchmark("jumping_rastrigin", dim=10, pop_size=30)
@@ -190,29 +160,6 @@ print(prob.offline_error())
 ```
 
 `chaos` only exists in 2 variables (`dim_for("chaos", 10)` returns 2).
-
-### Reproducing the report
-
-```bash
-cd <scripts folder>          # rapport/scripts/, with the paths edited
-python main.py d10           # continuous functions, d = 10
-python main.py d30           # continuous functions, d = 30
-python main.py knap          # 0/1 knapsack
-python main.py sens          # sensitivity study (v3)
-python main.py time          # computation time (single process)
-python gen.py                # LaTeX tables -> rapport/tables/
-```
-
-`main.py` uses 4 processes. For the state-of-the-art comparison, see [`etat-de-l-art/README.md`](etat-de-l-art/README.md#lancer).
-
-### Compiling the report
-
-```bash
-cd rapport
-pdflatex rapport.tex && pdflatex rapport.tex     # 2 passes for the table of contents and references
-```
-
-The title page uses `usthb.png` and `F-Info.png` if they are present; they are not in the project folder, and the report compiles without them. You can also upload `rapport-overleaf.zip` to Overleaf.
 
 ---
 
@@ -266,7 +213,7 @@ GWO-AHD (v3 on continuous, v2 on knapsack) against EGGO, ECFA-HD, IGWO, GGWO, GW
 - **ECFA-HD** (same game, but with a fixed V; corrected version): v3 beats it on 14 of the 22 continuous cases and loses only once. This supports a V_t that follows the search.
 - **Knapsack with penalty:** the elitist IGWO and GWO-EPD beat v2 on all 4 instances.
 
-Full tables: [`etat-de-l-art/README.md`](etat-de-l-art/README.md) and `etat-de-l-art/tables/`.
+Details are in the report and in [`etat-de-l-art/`](etat-de-l-art/).
 
 ### Computation time (mean per run, one core)
 
